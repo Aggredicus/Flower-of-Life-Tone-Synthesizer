@@ -1,6 +1,6 @@
 # Flora Harmonica — Flower of Life Tone Synthesizer
 
-**[Launch the instrument](https://aggredicus.github.io/Flower-of-Life-Tone-Synthesizer/)** · v1.2 Modal Performance Edition
+**[Launch the instrument](https://aggredicus.github.io/Flower-of-Life-Tone-Synthesizer/)** · v1.3 Resonance Studio Edition
 
 An interactive, polyphonic browser instrument inspired by Áureo Puerta Carreño's *The Secret Pattern of Music*. Explore pitch-class relationships on a Flower of Life lattice, play chords, audition world scales, and record a complete configured sequence with synthesized audio.
 
@@ -10,6 +10,28 @@ An interactive, polyphonic browser instrument inspired by Áureo Puerta Carreño
 - Choose **Play** to tap, hold, or slide across cells; multiple touches can create chords. Choose **Pan** to move or pinch-zoom without triggering notes.
 - Select a scale or colored interval ray, set tempo, duration, root, tuning, and voice, then press **Auto play**.
 - Choose **Record one loop → Export video** for square, vertical, or landscape video with synthesized audio. Use **Panic** to silence all notes.
+
+## Resonance Studio (v1.3)
+
+The live instrument and one-loop video exporter now share an audio engine based on Web Audio. **19 acoustic-inspired modeled voices** include the five original sounds and singing bowls, crystal bowls, gong, chimes, flute, bansuri, cello, violin, horn, clarinet, tanpura, sitar, piano and wordless choir. These are additive timbre models, not recordings or claims of orchestral realism.
+
+The studio provides 19 sound controls: attack, decay, sustain and release multipliers; spectral tilt, vibrato depth, partial detune, body resonance strength/frequency, filter cutoff/Q, saturation drive, low/high shelf EQ, room mix/decay, stereo pan width, compression threshold/ratio. Custom partials accept up to 16 ratio:amplitude:decay tuples; zero decay means a sustained partial. Per-note settings affect newly triggered notes; mixer settings update the live graph. A 4096-point FFT shows mixed-output spectrum, approximate harmonic magnitudes around the last live note, and peak/RMS in dBFS. These are not isolated spectral measurements or true-peak/LUFS measurements.
+
+Signal path: partial or sample sources → envelope → low-pass → body resonator → stereo pan → master level → 4× oversampled saturation → EQ → dry/convolution room mix → compressor → soft peak shaper → output gain/analyzer. The deterministic synthetic room response is not an acoustic room recording. The emergency Panic control stops score playback and mutes the live output; the next note reopens it. Automatic playback uses short release times for rhythmic articulation. A short end fade keeps offline scale audio within its configured loop length, at the cost of truncated room tails.
+
+### Real recorded instruments
+
+Download appropriately licensed recordings, e.g. [VSCO 2 Community Edition](https://versilian-studios.com/vsco-community/) or [Versilian Community Sample Library](https://github.com/sgossner/VCSL), both CC0. Extract the WAV samples and import a group of pitches for one instrument at a time. Prefer filenames such as `cello_C3.wav`, `cello_G3.wav`; use fallback MIDI root for files without a note name. The sampler chooses the nearest recorded pitch and adjusts playback rate to the requested frequency. Optional middle-section looping is approximate; it does not use authentic loop markers or articulations. Browser decoding support varies. Sample imports stay in memory in this tab; no recording data is sent to a server, and no samples are bundled. Limits: eight banks, 96 files/100 MB compressed input per bank, 128 MB total decoded sample memory. For genuinely orchestral realism, a complete multisampled library, velocity layers, round robins, articulation switching and carefully prepared loops are still needed.
+
+### ChatGPT composition workflow
+
+Open Composer → Copy AI prompt. Ask ChatGPT for original music in the Flora score format, paste the JSON into Composer, then Play score, Save JSON, or Export WAV (48 kHz stereo, 24-bit PCM). No API key is needed: this is an explicit import/export workflow, not a live ChatGPT connection. An original four-track example, Still water, is included. Scores use the same engine as manual notes; they are rendered offline before playback, with a six-second or longer release/room tail. A score file contains note and mix data, not sample recordings or studio presets.
+
+See [score format and examples](SCORE_FORMAT.md). Composition for relaxation or meditation is a creative use, not a medical treatment or a claim of therapeutic efficacy.
+
+### Verification status
+
+The v1.3 source passed JavaScript syntax validation and 1,055 deterministic assertions against a modeled Web Audio API, including all 19 models, partial validation, bounded transfer curves, sample pitch selection, score bounds, loop frame length and WAV headers. Actual browser decoding, acoustic playback, CPU usage, recording codecs, and subjective instrument realism remain unverified in the network-isolated test environment. No independent listener or CI audio rendering was used.
 
 ## Two-handed modal performance (v1.2)
 
