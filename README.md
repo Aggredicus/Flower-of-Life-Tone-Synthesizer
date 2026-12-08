@@ -1,6 +1,6 @@
 # Flora Harmonica — Flower of Life Tone Synthesizer
 
-**[Launch the instrument](https://aggredicus.github.io/Flower-of-Life-Tone-Synthesizer/)** · v1.3 Resonance Studio Edition
+**[Launch the instrument](https://aggredicus.github.io/Flower-of-Life-Tone-Synthesizer/)** · v1.3.1 Resonance Studio Edition
 
 An interactive, polyphonic browser instrument inspired by Áureo Puerta Carreño's *The Secret Pattern of Music*. Explore pitch-class relationships on a Flower of Life lattice, play chords, audition world scales, and record a complete configured sequence with synthesized audio.
 
@@ -85,3 +85,6 @@ GitHub Pages: Settings → Pages → Build and deployment → Deploy from a bran
 ## Development
 
 The current release is entirely contained in `index.html`. Test playback, panning, multi-touch, tuning changes, panic, automatic transport and exported audio/video before releasing changes. The v1.2 modal controls extend the original v1.1 browser prototype without external runtime dependencies.
+
+### Mobile landscape (v1.3.1)
+On narrow touch devices, portrait shows a rotate screen. Turn the device or choose **Enter landscape fullscreen** to request native landscape locking. Browser support varies; enable device auto-rotate if the lock is denied. **Continue in portrait (accessibility)** bypasses the rotate screen. Landscape opens in performance view with a scrollable thumb rail and **Settings** toggle. Rotating back to the portrait gate stops active playback/recording. Desktop layouts are unchanged. Canvas sizing and orientation transitions passed 21 simulated assertions; physical-device/browser verification remains outstanding.
